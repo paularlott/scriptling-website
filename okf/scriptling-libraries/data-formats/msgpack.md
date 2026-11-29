@@ -90,7 +90,6 @@ Binary data round-trips as `bytes`:
 
 ```python
 import msgpack
-import bytes
 
 binary = bytes([0, 128, 255, 1, 254])
 assert msgpack.unpackb(msgpack.packb(binary)) == binary
