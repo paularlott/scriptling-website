@@ -1,16 +1,47 @@
 baseURL = 'https://scriptling.dev/'
 title = 'Scriptling'
 
+# Page last-modified dates (sitemap lastmod, JSON-LD dateModified) come from
+# each content file's last git commit. Needs full git history at build time.
+enableGitInfo = true
+
 # `tags` frontmatter is kept as OKF-style metadata only; do not generate
 # taxonomy/term list pages for it.
 disableKinds = ['taxonomy', 'term']
 
+# _redirects: Cloudflare 301s for every page alias (old URLs), so crawlers get a
+# permanent redirect rather than Hugo's meta-refresh alias page.
+[mediaTypes.'text/redirects']
+  delimiter = ''
+
+[outputFormats.redirects]
+  mediaType = 'text/redirects'
+  baseName = '_redirects'
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
-  home = ['HTML', 'JSON']
+  home = ['HTML', 'JSON', 'redirects']
 
 [params]
   githubURL = "https://github.com/paularlott/scriptling"
   copyright = "Paul Arlott"
+  # SEO / AI-citation metadata (see layouts/partials/seo.html)
+  homeTitle = "Scriptling: Sandboxed, Python-like Scripting Language for Go"
+  description = "Python-like embedded scripting for Go and AI agents, with host-controlled capabilities for filesystem, network, processes, libraries, and application APIs."
+  ogImage = "/images/og-card.png"
+  goPackageURL = "https://pkg.go.dev/github.com/paularlott/scriptling"
+  contactURL = "https://docs.google.com/forms/d/e/1FAIpQLSeouRwxxIO7jlKgnD-S8jJ0k7lNGkPB6FhUGHSIEvqsuhD1gw/viewform?usp=dialog"
+  [params.author]
+    name = "Paul Arlott"
+    url = "https://github.com/paularlott"
+    description = "Software developer who created and maintains Scriptling, a sandboxed Python-like scripting language for Go, and Knot, a cloud development environment."
+    sameAs = [
+      "https://github.com/paularlott",
+      "https://www.linkedin.com/in/paularlott/",
+      "https://paularlott.substack.com/",
+      "https://medium.com/@paul.arlott",
+    ]
   defaultTheme = "light"  # Options: "light" or "dark"
   includeSections = ["docs", "reference"]
 
@@ -51,6 +82,7 @@ disableKinds = ['taxonomy', 'term']
       '^tailwindcss$',
       '^node$',
       '^npm$',
+      '^git$',  # enableGitInfo
     ]
 
 [module]

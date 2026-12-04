@@ -23,6 +23,7 @@ The `os` library provides operating system interfaces for file system operations
 | `getenv(key, default=None)` | Get an environment variable. |
 | `getcwd()` | Get the current working directory. |
 | `listdir(path=".")` | List directory contents. |
+| `walk(top, topdown=True, onerror=None, followlinks=False)` | Walk a directory tree, yielding `(dirpath, dirnames, filenames)` for each directory. |
 | `read_file(path)` | Read entire file contents as a string. Use [read_bytes](#read_bytes) for binary files. |
 | `read_bytes(path)` | Read entire file contents as a [`bytes`](https://scriptling.dev/okf/scriptling-libraries/data-formats/bytes.md) value. |
 | `read_lines(path)` | Iterate over lines in a file lazily (memory-efficient for large files). |
@@ -125,6 +126,50 @@ print(entries)  # ["file1.txt", "file2.py", "subdir"]
 
 # List a specific directory
 entries = os.listdir("/tmp")
+```
+
+### `walk(top, topdown=True, onerror=None, followlinks=False)`
+
+Walk the directory tree rooted at `top`, as Python's `os.walk` does. For each directory it yields a tuple `(dirpath, dirnames, filenames)`: the directory's path, the names of its subdirectories, and the names of everything else in it. Directories are read one at a time as the loop asks for them.
+
+**Parameters:**
+- `top` (`str`): Directory to start from. A relative path is resolved against the current working directory, and the yielded `dirpath` values keep the same form.
+- `topdown` (`bool`, optional): With `True` (the default) a directory is yielded before its subdirectories, and you can change `dirnames` in place (`dirnames[:] = [...]`, `del dirnames[i]`, `dirnames.remove(name)`) to choose which subdirectories the walk enters. With `False` subdirectories are yielded first, and changing `dirnames` has no effect on the walk.
+- `onerror` (`callable`, optional): Called with an `OSError` for each directory that cannot be read; the walk then carries on. An exception raised by `onerror` stops the walk. Without `onerror`, such directories are skipped silently, as in Python.
+- `followlinks` (`bool`, optional): Descend into symbolic links to directories. Default: `False`. Each real directory is walked at most once, so a link loop cannot make the walk run forever.
+
+**Returns:** an iterator of `(dirpath, dirnames, filenames)` tuples.
+
+**Raises:** `PermissionError`, which the script cannot catch, if `top` or any directory the walk would enter is outside the allowed paths; `TypeError` for an unknown keyword argument.
+
+**Sandboxing:** `walk` gives no access that `listdir` does not already give. Every directory it reads is checked against the allowed paths. A symbolic link whose target is outside the allowed paths is listed in `filenames`, never in `dirnames`, and is never entered or examined, so a link cannot reveal anything about the directory it points to.
+
+```python
+import os
+
+# Find Python files, skipping hidden directories such as .git
+for dirpath, dirnames, filenames in os.walk("src"):
+    dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+    for name in filenames:
+        if name.endswith(".py"):
+            print(os.path.join(dirpath, name))
+
+# Total size of a tree, reporting directories that cannot be read
+def report(err):
+    print("skipped:", err)
+
+total = 0
+for dirpath, dirnames, filenames in os.walk("data", onerror=report):
+    for name in filenames:
+        total += os.path.getsize(os.path.join(dirpath, name))
+print(total)
+
+# Remove a tree, deepest directories first
+for dirpath, dirnames, filenames in os.walk("build", topdown=False):
+    for name in filenames:
+        os.remove(os.path.join(dirpath, name))
+    for name in dirnames:
+        os.rmdir(os.path.join(dirpath, name))
 ```
 
 ### `read_file(path)`
@@ -427,8 +472,8 @@ This library implements a subset of Python's `os` module:
 | `read_file` | Yes (Scriptling-specific) |
 | `write_file` | Yes (Scriptling-specific) |
 | `append_file` | Yes (Scriptling-specific) |
+| `walk` | Yes (`topdown`, `onerror` and `followlinks` supported) |
 | `stat` | No |
-| `walk` | No |
 | `utime` | No |
 
 Caveats on the supported subset:

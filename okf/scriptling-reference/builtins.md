@@ -82,6 +82,7 @@ Scriptling provides many built-in functions that are always available without im
 | [`append(list, x)`](#list-functions) | Function form of `list.append` |
 | [`bin(n)`](#number-formatting) | Binary string, `"0b1010"` |
 | [`bool(x)`](#bool) | Convert to `True`/`False` |
+| [`bytearray(...)`](https://scriptling.dev/okf/scriptling-libraries/data-formats/bytes.md#bytearray) | Mutable byte string |
 | [`bytes(...)`](https://scriptling.dev/okf/scriptling-libraries/data-formats/bytes.md) | Immutable byte string |
 | [`callable(x)`](#callable) | True if `x` can be called |
 | [`chr(n)`](#character-conversion) | Character for a code point |
@@ -89,7 +90,7 @@ Scriptling provides many built-in functions that are always available without im
 | [`copy(x)`](#copy) | Shallow copy |
 | [`delattr(obj, name)`](#object-and-attribute-functions) | Delete an attribute |
 | [`dict(...)`](#dict) | Create a dictionary |
-| [`dir([obj])`](#dir) | Names defined on an object, or all builtins |
+| [`dir([obj])`](#dir) | Names defined on an object, or in the current scope |
 | [`divmod(a, b)`](#math-functions) | `(quotient, remainder)` |
 | [`enumerate(iterable, start=0)`](#iteration-utilities) | Pairs of `(index, item)` |
 | [`filter(fn, iterable)`](#iteration-utilities) | Items for which `fn` is truthy |
@@ -826,8 +827,14 @@ Numbers have no methods in Scriptling; use the builtins (`abs`, `round`, `int`, 
 Returns a sorted list of names for an object:
 
 ```python
-# No argument: builtin names (unlike Python, not the local scope)
-names = dir()          # ['AttributeError', 'Exception', ..., 'abs', 'all', ...]
+# No argument: the names defined in the current scope, as in Python
+x = 1
+def f(a):
+    b = 2
+    return dir()
+
+f(0)                   # ['a', 'b']
+"x" in dir()           # True
 
 # Instance: fields + methods (including inherited)
 class Dog:

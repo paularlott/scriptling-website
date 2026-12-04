@@ -10,6 +10,7 @@ weight: 3
 | [re](regex/) | Regular expression operations |
 | [string](string/) | String constants |
 | [textwrap](textwrap/) | Text wrapping and filling |
+| [pprint](pprint/) | Pretty-print nested data structures |
 | [html](html/) | HTML escaping and unescaping |
 | [html.parser](html.parser/) | HTML/XHTML parser |
 | [difflib](difflib/) | Sequence comparison and diff generation |

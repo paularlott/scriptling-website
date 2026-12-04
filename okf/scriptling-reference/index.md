@@ -16,7 +16,7 @@ Language reference: syntax, types, operators, control flow, functions, classes, 
 - [Functions](https://scriptling.dev/okf/scriptling-reference/functions.md)
 - [Operators](https://scriptling.dev/okf/scriptling-reference/operators.md)
 - [Performance Guide](https://scriptling.dev/okf/scriptling-reference/performance.md)
-- [Python Differences](https://scriptling.dev/okf/scriptling-reference/python-differences.md)
+- [Differences from Python: What Scriptling Doesn't Support](https://scriptling.dev/okf/scriptling-reference/python-differences.md)
 - [Indexing & Slicing](https://scriptling.dev/okf/scriptling-reference/slicing.md)
 - [Syntax Rules](https://scriptling.dev/okf/scriptling-reference/syntax.md)
 - [Data Types](https://scriptling.dev/okf/scriptling-reference/types.md)

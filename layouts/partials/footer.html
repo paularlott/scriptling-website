@@ -1,8 +1,15 @@
 <!-- Footer -->
 <footer class="bg-slate-100 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
   <div class="max-w-screen-xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-2 text-sm" aria-label="Footer">
+      <a href="/about/" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">About</a>
+      {{ with .Site.Params.contactURL }}<a href="{{ . }}" rel="noopener" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Contact</a>{{ end }}
+      <a href="{{ .Site.Params.githubURL }}" rel="noopener" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">GitHub</a>
+      <a href="/docs/changelog/" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Changelog</a>
+      <a href="/llms.txt" class="text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">llms.txt</a>
+    </nav>
     <p class="text-center text-sm text-gray-500 dark:text-gray-400">
-      &copy; {{ now.Year }} {{ .Site.Params.copyright }}. All rights reserved.
+      &copy; {{ now.Year }} <a href="{{ .Site.Params.author.url }}" rel="author" class="hover:text-gray-900 dark:hover:text-white">{{ .Site.Params.copyright }}</a>. All rights reserved.
     </p>
   </div>
 </footer>

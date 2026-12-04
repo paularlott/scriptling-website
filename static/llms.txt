@@ -4,7 +4,7 @@
 
 Docs: https://scriptling.dev/docs/
 
-All 199 OKF 0.2 concepts below are plain markdown served from https://scriptling.dev/okf/. Links here and inside every document are absolute URLs: fetch any of them directly.
+All 207 OKF 0.2 concepts below are plain markdown served from https://scriptling.dev/okf/. Links here and inside every document are absolute URLs: fetch any of them directly.
 
 ## Essential
 
@@ -106,7 +106,7 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [Functions](https://scriptling.dev/okf/scriptling-reference/functions.md): Function definition, parameters, *args, **kwargs, lambdas, and closures in Scriptling.
 - [Operators](https://scriptling.dev/okf/scriptling-reference/operators.md): Arithmetic, comparison, boolean, bitwise operators and precedence in Scriptling.
 - [Performance Guide](https://scriptling.dev/okf/scriptling-reference/performance.md): Tips and best practices for writing efficient Scriptling code.
-- [Python Differences](https://scriptling.dev/okf/scriptling-reference/python-differences.md): What's NOT supported and key differences between Scriptling and Python.
+- [Differences from Python: What Scriptling Doesn't Support](https://scriptling.dev/okf/scriptling-reference/python-differences.md): What Scriptling doesn't support from Python (eval and exec, open(), async/await, multiple inheritance, metaclasses, pip packages) and how its behaviour differs.
 - [Reference](https://scriptling.dev/okf/scriptling-reference/scriptling-reference.md): Reference for the Scriptling language - syntax, data types, operators, control flow, functions, classes, and built-in functions.
 - [Indexing & Slicing](https://scriptling.dev/okf/scriptling-reference/slicing.md): Single index access, slice notation, and the slice() builtin in Scriptling.
 - [Syntax Rules](https://scriptling.dev/okf/scriptling-reference/syntax.md): Indentation, comments, strings, multiline syntax, imports and keywords in Scriptling.
@@ -131,9 +131,11 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [functools](https://scriptling.dev/okf/scriptling-libraries/collections-iteration/functools.md): Higher-order functions that act on or return other functions.
 - [itertools](https://scriptling.dev/okf/scriptling-libraries/collections-iteration/itertools.md): Iteration utilities for efficient looping, filtering, and combinatorics.
 - [Collections & Iteration](https://scriptling.dev/okf/scriptling-libraries/collections-iteration.md): Container datatypes, iterators, and functional programming tools.
+- [ast](https://scriptling.dev/okf/scriptling-libraries/data-formats/ast.md): Safely turn text holding a Python literal into a value with literal_eval.
 - [bytes](https://scriptling.dev/okf/scriptling-libraries/data-formats/bytes.md): Binary data type and constructor.
 - [json](https://scriptling.dev/okf/scriptling-libraries/data-formats/json.md): Parse and generate JSON data.
 - [msgpack](https://scriptling.dev/okf/scriptling-libraries/data-formats/msgpack.md): Parse and generate MessagePack binary data.
+- [struct](https://scriptling.dev/okf/scriptling-libraries/data-formats/struct.md): Convert between values and packed binary data, compatible with Python's struct module.
 - [toml](https://scriptling.dev/okf/scriptling-libraries/data-formats/toml.md): Parse and generate TOML (Tom's Obvious Minimal Language) data.
 - [yaml](https://scriptling.dev/okf/scriptling-libraries/data-formats/yaml.md): Parse and generate YAML (YAML Ain't Markup Language) data.
 - [Data Formats](https://scriptling.dev/okf/scriptling-libraries/data-formats.md): Libraries for parsing and generating structured data formats.
@@ -141,6 +143,7 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [Relational ORM](https://scriptling.dev/okf/scriptling-libraries/databases/orm.md): conn.get_orm() gives queries, builders, criteria and model gateways for every relational backend.
 - [scriptling.sql](https://scriptling.dev/okf/scriptling-libraries/databases/sql.md): MySQL, MariaDB and PostgreSQL client with one connect() per DSN scheme and one shared API.
 - [scriptling.sqlite](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite.md): SQLite embedded relational database, connect, query, execute, close.
+- [sqlite3](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite3.md): Python-compatible sqlite3 (DB-API 2.0) module built on the SQLite plugin, connections, cursors, Row, transactions and exceptions.
 - [scriptling.valkey](https://scriptling.dev/okf/scriptling-libraries/databases/valkey.md): Valkey and Redis key/value client with strings, counters, TTLs, sets, queues and key patterns.
 - [Database Libraries](https://scriptling.dev/okf/scriptling-libraries/databases.md): SQLite, MySQL/MariaDB/PostgreSQL, Valkey/Redis and BadgerDB plugins, two API shapes, four backends.
 - [fs](https://scriptling.dev/okf/scriptling-libraries/filesystem/fs.md): Binary I/O for reading, writing, and unpacking binary file formats.
@@ -194,6 +197,7 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [scriptling.provision.file](https://scriptling.dev/okf/scriptling-libraries/provisioning/provision-file.md): Create, update, and remove files and directories idempotently, including marker-delimited managed blocks.
 - [scriptling.provision.package](https://scriptling.dev/okf/scriptling-libraries/provisioning/provision-package.md): Install and remove system packages with apt, dnf, yum, apk or Homebrew, skipping those already in place.
 - [Provisioning Libraries](https://scriptling.dev/okf/scriptling-libraries/provisioning.md): Set up a machine from a script - files, downloads, commands and packages, as the user or as root.
+- [concurrent.futures](https://scriptling.dev/okf/scriptling-libraries/runtime/concurrent.futures.md): Python-compatible thread pools, run calls concurrently with ThreadPoolExecutor and collect their results through futures.
 - [scriptling.runtime.http](https://scriptling.dev/okf/scriptling-libraries/runtime/http.md): Register HTTP routes, middleware, and response helpers for a Scriptling-backed server.
 - [scriptling.runtime.jsonrpc](https://scriptling.dev/okf/scriptling-libraries/runtime/jsonrpc.md): Register JSON-RPC 2.0 server methods and notifications served over stdio or HTTP.
 - [scriptling.runtime.kv](https://scriptling.dev/okf/scriptling-libraries/runtime/kv.md): Thread-safe key-value store for sharing state across requests and background tasks.
@@ -211,6 +215,7 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [html](https://scriptling.dev/okf/scriptling-libraries/text-processing/html.md): Escape and unescape HTML special characters and entities.
 - [html.parser](https://scriptling.dev/okf/scriptling-libraries/text-processing/html.parser.md): An HTML/XHTML parser compatible with Python's html.parser module.
 - [io](https://scriptling.dev/okf/scriptling-libraries/text-processing/io.md): In-memory text I/O streams, providing StringIO as a buffer that behaves like a text file.
+- [pprint](https://scriptling.dev/okf/scriptling-libraries/text-processing/pprint.md): Pretty-print nested data structures, compatible with Python's pprint module.
 - [re](https://scriptling.dev/okf/scriptling-libraries/text-processing/regex.md): Regular expression matching and text processing, following Python's re module conventions.
 - [shlex](https://scriptling.dev/okf/scriptling-libraries/text-processing/shlex.md): Shell-style lexical analysis — quoting, splitting, and joining command-line tokens.
 - [string](https://scriptling.dev/okf/scriptling-libraries/text-processing/string.md): String constants for character classification, matching Python's string module.
@@ -221,7 +226,9 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [platform](https://scriptling.dev/okf/scriptling-libraries/time-system/platform.md): Read-only access to the underlying operating system, architecture, and hostname information.
 - [sys](https://scriptling.dev/okf/scriptling-libraries/time-system/sys.md): System-specific parameters and functions, similar to Python's sys module.
 - [time](https://scriptling.dev/okf/scriptling-libraries/time-system/time.md): Time access and conversions, including timestamps, time tuples, formatting, and sleeping.
-- [Time & System](https://scriptling.dev/okf/scriptling-libraries/time-system.md): Time and dates, platform and interpreter information, and logging.
+- [traceback](https://scriptling.dev/okf/scriptling-libraries/time-system/traceback.md): Format and print exceptions, compatible with Python's traceback module.
+- [zoneinfo](https://scriptling.dev/okf/scriptling-libraries/time-system/zoneinfo.md): IANA time zones (Europe/London, America/New_York, ...) for datetime, compatible with Python's zoneinfo module.
+- [Time & System](https://scriptling.dev/okf/scriptling-libraries/time-system.md): Time and dates, platform and interpreter information, logging, and exception formatting.
 - [scriptling.console](https://scriptling.dev/okf/scriptling-libraries/utilities/console.md): TUI (terminal UI) console for building interactive chat-style applications.
 - [scriptling.container](https://scriptling.dev/okf/scriptling-libraries/utilities/container.md): Container lifecycle management for Docker, Podman, and Apple Containers through a unified interface.
 - [scriptling.csv](https://scriptling.dev/okf/scriptling-libraries/utilities/csv.md): CSV parsing and formatting (string-based, no filesystem access).
@@ -234,5 +241,6 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [scriptling.similarity](https://scriptling.dev/okf/scriptling-libraries/utilities/similarity.md): Text similarity utilities for fuzzy matching, tokenization, MinHash signatures, and extractive text shortening.
 - [scriptling.toon](https://scriptling.dev/okf/scriptling-libraries/utilities/toon.md): TOON (Token-Oriented Object Notation) encoding and decoding, a compact, human-readable alternative to JSON.
 - [scriptling.wait_for](https://scriptling.dev/okf/scriptling-libraries/utilities/wait_for.md): Wait for files, directories, ports, HTTP endpoints, or processes to become available.
+- [xml.etree.ElementTree](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.etree.ElementTree.md): Parse, navigate, build and serialize XML as element trees, compatible with Python's xml.etree.ElementTree.
 - [scriptling.xml](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.md): XML parsing and formatting (dict-based, string-only).
 - [Utilities Libraries](https://scriptling.dev/okf/scriptling-libraries/utilities.md): General purpose utility libraries for Scriptling.

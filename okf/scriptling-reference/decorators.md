@@ -129,13 +129,13 @@ def tool(description, params=None):
         return fn
     return decorator
 
-@tool("Calculate expression", params={"expr": "Math expression"})
-def calc(expr):
-    return eval(expr)
+@tool("Add two numbers", params={"a": "First number", "b": "Second number"})
+def add(a, b):
+    return a + b
 
-# calc is callable normally AND registered with metadata
-print(calc("2+3"))             # 5
-print(_tools["calc"]["description"])  # "Calculate expression"
+# add is callable normally AND registered with metadata
+print(add(2, 3))                     # 5
+print(_tools["add"]["description"])  # "Add two numbers"
 ```
 
 This pattern is used by `scriptling.runtime.mcp` for [MCP tool registration](https://scriptling.dev/okf/scriptling-libraries/runtime/mcp.md).

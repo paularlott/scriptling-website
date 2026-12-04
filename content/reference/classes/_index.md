@@ -164,7 +164,7 @@ class Dog(Animal):
         # Call parent method and extend
         return super(Dog, self).speak() + " and Woof!"
 
-d = Dog("Buddy", "Pug")
+d = Dog()
 print(d.speak())  # "Generic sound and Woof!"
 ```
 
@@ -272,6 +272,46 @@ print(make_point(3).x)      # 3
 print(Outer.Inner.LIMIT)    # 2
 ```
 
+## Subclassing dict and list
+
+A class can derive from `dict` or `list` to add methods to a container or change how it behaves. Its instances are real dicts or lists: `isinstance(x, dict)` is `True`, and they work with `len()`, `in`, iteration, `json.dumps()`, `**` unpacking and anything else that takes a dict or list.
+
+```python
+class Config(dict):
+    def __getattr__(self, name):
+        try:
+            return self[name]
+        except KeyError:
+            raise AttributeError(name)
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key.lower(), value)
+
+cfg = Config()
+cfg["Host"] = "localhost"
+print(cfg.host, len(cfg), isinstance(cfg, dict))   # localhost 1 True
+
+class Stack(list):
+    def push(self, item):
+        self.append(item)
+
+    def peek(self):
+        return self[-1]
+
+s = Stack([1, 2])
+s.push(3)
+print(s.peek(), sum(s), s)                         # 3 6 [1, 2, 3]
+```
+
+As in Python:
+
+- The built-in methods do not call your overrides: `update()` and the constructor do not go through an overridden `__setitem__`, and `append()` does not go through an overridden `insert()`.
+- A `dict` subclass can define `__missing__(self, key)` to supply a value for a missing key when indexed with `d[key]`.
+- Methods such as `copy()` and slicing return a plain `dict` or `list`, not the subclass.
+- Instances can still have attributes of their own (`cfg.source = "file"`).
+
+`OrderedDict`, `defaultdict` and the other `collections` types cannot be subclassed, except `Counter` and `deque`.
+
 ## Limitations
 
 ### No Multiple Inheritance
@@ -283,6 +323,27 @@ Only single inheritance is supported:
 class C(A, B):  # Error: multiple inheritance
     pass
 ```
+
+The one exception is the enum mixin form: `str`, `int` or `float` before an `Enum` base (also `int` before `Flag`), as in `class Color(str, Enum)` or `class Priority(int, enum.Enum)`. Each member is then also a value of that type, as in Python 3.12 and later:
+
+```python
+import json
+from enum import Enum
+
+class Color(str, Enum):
+    RED = "red"
+    GREEN = "green"
+
+Color.RED == "red"            # True; it hashes as "red", so works as a dict key
+isinstance(Color.RED, str)    # True
+Color.RED.upper()             # 'RED'
+Color("red") is Color.RED     # True
+json.dumps(Color.RED)         # '"red"'
+str(Color.RED)                # 'Color.RED' (f-strings and format() too)
+repr(Color.RED)               # "<Color.RED: 'red'>"
+```
+
+Values are converted by the mixin type (`N = 1` in a `str` enum has the value `'1'`, and `auto()` gives `'1'`, `'2'`, ...). Unlike `StrEnum` and `IntEnum`, whose `str()` is the value, `str()` of a mixin member is `Color.RED`. Any other pair of bases, including `class X(int, IntEnum)`, is an error.
 
 ## Example: Complete Class
 

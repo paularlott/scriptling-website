@@ -15,6 +15,8 @@ Three registration calls cover the cases:
 | `RegisterScriptClass(name, source)` | A class defined in Scriptling source, instances and methods host-side |
 | `Wrapper(name, source)` | Attaches source to an entry that is also registered the Go way: the Go class or function stays in the plugin process, and the host runs your source instead of the auto-generated RPC shim |
 
+A fourth, `RegisterScriptModule(name, source)`, ships a whole companion module: Scriptling source the host registers as its own top-level module (`name`) wherever the plugin's library is registered, provided no library of that name exists there already. The SQLite plugin supplies Python's `sqlite3` module this way. Compiled-in plugins pass the same modules to `plugin.RegisterCompiledIn(name, description, build, modules...)`.
+
 ## RegisterScriptFunc
 
 ```go

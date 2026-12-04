@@ -131,7 +131,8 @@ def sign_in_page(session_id):
 import scriptling.oauth as oauth
 import scriptling.secret as secret
 
-svc = oauth.Client("https://id.example.com/o/acme", client_id="c_nightly", client_secret=secret.get("nightly"))
+svc = oauth.Client("https://id.example.com/o/acme", client_id="c_nightly",
+                   client_secret=secret.get("vault", "secret/data/nightly", "client_secret"))
 token = svc.client_credentials(scope="reports:read", resource="https://api.example.com/")
 ```
 

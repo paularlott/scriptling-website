@@ -1,5 +1,6 @@
-@import "syntax-light";
+@use "sass:meta";
+@use "syntax-light";
 
 .dark {
-  @import "syntax-dark";
+  @include meta.load-css("syntax-dark");
 }

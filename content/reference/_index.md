@@ -173,7 +173,7 @@ if __name__ == "__main__":
 
 ## Key Differences from Python
 
-- No multiple inheritance, custom exception classes, `async`/`await`, or `yield` generators
+- No multiple inheritance (other than a `str`, `int` or `float` mixin on an `Enum`), metaclasses, or `async`/`await`
 - A library can be imported only if the host has registered it
 
 See [Python Differences](python-differences/) for the full list.

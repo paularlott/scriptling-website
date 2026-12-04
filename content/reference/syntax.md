@@ -78,7 +78,7 @@ Strings, triple-quoted strings, f-strings and bytes literals process Python's es
 | `\uXXXX`, `\UXXXXXXXX` | Unicode code point (not in bytes literals) |
 | `\` at the end of a line | Continues the string on the next line |
 
-Any other backslash sequence, such as `\d` in a regular expression, is kept as written. `\N{name}` is not supported; use `\u` with the code point. Raw strings are still the clearest choice for regular expressions.
+`\N{name}` gives the character with that Unicode name, matched without regard to case (`"\N{BULLET}"` is `"•"`); it is not an escape in a bytes literal. Any other backslash sequence, such as `\d` in a regular expression, or a `\N{...}` with a name Unicode does not have, is kept as written. Raw strings are still the clearest choice for regular expressions.
 
 ```python
 "caf\u00e9"    # 'café'
@@ -459,9 +459,16 @@ lazy from math import sqrt
 
 The `lazy` hint is ignored and the import happens immediately. Imports in Scriptling are already cheap, and importing eagerly means a missing library fails at the import line rather than at first use. `lazy` is only special directly before `import` or `from`, so it is still an ordinary name everywhere else.
 
-### Not Supported
+### Star Imports
 
-`from module import *` is not supported; import the names you need.
+`from module import *` binds the module's public names: those listed in its `__all__` when it has one, otherwise every name that does not start with an underscore. As in Python it is only allowed at module level; inside a function it raises `SyntaxError`. It can only import from libraries the host has registered.
+
+```python
+from math import *
+print(sqrt(16), pi)
+```
+
+Importing the names you use (`from math import sqrt, pi`) is still clearer.
 
 ## Identifiers
 

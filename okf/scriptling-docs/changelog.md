@@ -14,6 +14,53 @@ type: Guide
 ---
 # Changelog
 
+## December 2026
+
+### v0.46.0
+
+
+**added**
+
+- [`os.walk(top, topdown=True, onerror=None, followlinks=False)`](https://scriptling.dev/okf/scriptling-libraries/filesystem/os.md#walktop-topdowntrue-onerrornone-followlinksfalse) walks a directory tree as Python's does. It stays within the allowed paths and never follows a symbolic link out of them
+- [`tempfile.TemporaryDirectory()`](https://scriptling.dev/okf/scriptling-libraries/filesystem/tempfile.md#temporarydirectorysuffix-prefixtmp-dirnone-ignore_cleanup_errorsfalse-deletetrue) creates a directory that is removed with its contents when the `with` block ends. It stays within the allowed paths and removal never follows symbolic links
+- [`bytearray`](https://scriptling.dev/okf/scriptling-libraries/data-formats/bytes.md#bytearray), the mutable form of `bytes`, with item and slice assignment, `append`, `extend`, `+=` and the read-only `bytes` methods
+- Classes can derive from `dict` and `list` ([`class Config(dict)`](https://scriptling.dev/okf/scriptling-reference/classes.md#subclassing-dict-and-list)), with overrides, `super()` and `__missing__`. Instances work anywhere a dict or list does, including `json.dumps()` and `**` unpacking
+- `from module import *` binds a module's public names, or those in its `__all__`. It only reaches libraries the host has registered
+- `\N{name}` string escapes, such as `"\N{BULLET}"`
+- [`ast.literal_eval()`](https://scriptling.dev/okf/scriptling-libraries/data-formats/ast.md) safely reads Python literals from a string without running code
+- [`struct`](https://scriptling.dev/okf/scriptling-libraries/data-formats/struct.md) packs and unpacks binary data with Python's format strings
+- [`zoneinfo.ZoneInfo`](https://scriptling.dev/okf/scriptling-libraries/time-system/zoneinfo.md) gives named time zones with daylight saving to `datetime`, from the host's time zone database
+- [`xml.etree.ElementTree`](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.etree.elementtree.md) builds, searches and writes XML trees. It parses from strings and file-like objects, never from a path, and never expands entities declared in a DTD
+- [`concurrent.futures`](https://scriptling.dev/okf/scriptling-libraries/runtime/concurrent.futures.md) runs script functions on a `ThreadPoolExecutor`. Its workers count against the background-task limit and stop with the script
+- [`sqlite3`](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite3.md) gives Python's database API over the SQLite plugin. It exists only when that plugin is loaded, and uses the plugin's allowed paths
+- Enums can mix in `str`, `int` or `float` as in Python ([`class Color(str, Enum)`](https://scriptling.dev/okf/scriptling-reference/classes.md#no-multiple-inheritance)): members equal and behave like their values, while `str()` and f-strings give `Color.RED` as in Python 3.12 and later. `class Perm(int, Flag)` works too. Other multiple inheritance is still not supported
+- [`pprint`](https://scriptling.dev/okf/scriptling-libraries/text-processing/pprint.md) pretty-prints nested values with Python's layout: `pprint()`, `pformat()`, `pp()` and `PrettyPrinter`, with `width`, `indent`, `depth`, `compact` and `sort_dicts`
+- [`traceback`](https://scriptling.dev/okf/scriptling-libraries/time-system/traceback.md) formats and prints exceptions: `format_exc()`, `print_exc()`, `format_exception()` and `print_exception()`, including the `raise ... from` and "during handling" chain. Each exception shows the file, line and function it was raised in; the calls it passed through are not recorded
+- [`logging`](https://scriptling.dev/okf/scriptling-libraries/time-system/logging.md) runs typical Python logging code, including `basicConfig(level=...)`, `logger.exception()`, `%`-style arguments and the `exc_info` and `extra` keywords. A script can only quieten its own output below the host's level, and `basicConfig` never opens a file
+
+
+**changed**
+
+- `dir()` with no argument lists the names in the current scope, as in Python, instead of the built-in names
+- `logging.getLogger()` with no name returns the root logger, named `root`, as in Python, and `getLogger(name)` returns the same logger each time it is called with that name
+- Go API: `object.Class.IsIntEnum` is replaced by `EnumMixin` (`"int"`, `"str"` or `"float"`) and `IsNumericEnum()`. Classes built in Go are now immutable to scripts; a class whose attributes scripts may set needs `Mutable: true`
+- Go API: `object.Exception.Position()` returns the file, line and function a raised exception was raised in. `object.Error`'s `File` and `Function` are now in an embedded `object.Location`: reading and setting them is unchanged, but a struct literal sets them as `Location: object.Location{File: ...}`
+
+
+**fixed**
+
+- `os.path.relpath()` makes both paths absolute before comparing them, as Python does, so an absolute path, or a mix of relative and absolute, returns a relative path instead of raising
+- A `PermissionError` from the operating system can be caught again, including with `except OSError`; only a refusal from the sandbox passes every `except`. `PermissionError` is also now a built-in name, so `raise PermissionError(...)` works
+- Security: the SQLite plugin keeps every database file inside the allowed paths. `ATTACH DATABASE` and `VACUUM INTO` could write to or read a file anywhere, and two `file:` URI forms (a repeated `mode=`, and a name starting `file::memory:`) skipped the path check
+- Security: classes provided by libraries, such as `struct.Struct` or `decimal.Decimal`, can no longer be changed by a script. They are shared by every interpreter in a program, so a script that replaced a method could run its code on another interpreter's calls. Changing one raises `TypeError: cannot set ... attribute of immutable type`, as in Python. Classes your scripts define are unaffected
+- An `IntEnum`, `StrEnum` or mixin enum member whose value is `0` or `""` is false, as in Python, and `IntEnum` member values go through `int()` (`A = 1.7` is `1`)
+- An exception raised by `raise` and not caught now says where it was raised in the error the host gets, as `message (main.py:12)`, as runtime errors already did
+- An error in a library function named the calling script's file with the library's line number. It now names the library
+- Rows returned by `query()` on a SQLite or SQL connection now count against the memory limit, so a very large result raises `MemoryError` instead of using memory without limit
+
+
+---
+
 ## November 2026
 
 ### v0.45.3

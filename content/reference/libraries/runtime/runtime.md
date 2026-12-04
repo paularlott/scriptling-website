@@ -163,6 +163,8 @@ import scriptling.runtime as runtime
 wg = runtime.sync.WaitGroup("tasks")
 
 def worker(id):
+    # Tasks can't see module-level objects: look the group up by name
+    wg = runtime.sync.WaitGroup("tasks")
     print(f"Worker {id} done")
     wg.done()
 

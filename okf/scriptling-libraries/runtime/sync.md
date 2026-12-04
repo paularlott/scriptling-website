@@ -104,12 +104,14 @@ import scriptling.runtime as runtime
 wg = runtime.sync.WaitGroup("tasks")
 
 def worker(id):
+    # Tasks can't see module-level objects: look the group up by name
+    wg = runtime.sync.WaitGroup("tasks")
     print(f"Worker {id}")
     wg.done()
 
 for i in range(10):
     wg.add(1)
-    runtime.background(worker, i)
+    runtime.background(f"worker-{i}", "worker", i)
 
 wg.wait()  # Wait for all workers
 ```
@@ -129,21 +131,24 @@ import scriptling.runtime as runtime
 
 queue = runtime.sync.Queue("jobs", maxsize=100)
 
-# Producer
+# Producer: tasks can't see module-level objects, so each looks the queue up by name
 def producer():
+    queue = runtime.sync.Queue("jobs")
     for i in range(10):
         queue.put(i)
+    queue.put(None)  # tell the consumer to stop
 
 # Consumer
 def consumer():
+    queue = runtime.sync.Queue("jobs")
     while True:
         item = queue.get()
         if item is None:
             break
-        process(item)
+        print("processed", item)
 
-runtime.background(producer)
-runtime.background(consumer)
+runtime.background("producer", "producer")
+runtime.background("consumer", "consumer")
 ```
 
 ## Examples

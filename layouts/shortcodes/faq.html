@@ -1,0 +1,9 @@
+{{- /*
+  Renders the page's `faq` front matter (a list of {q, a}) as question headings
+  and answers. The same list is published as FAQPage JSON-LD by partials/seo.html.
+  Usage: {{< faq >}}
+*/ -}}
+{{- range .Page.Params.faq }}
+<h3>{{ .q }}</h3>
+{{ $.Page.RenderString (dict "display" "block") .a }}
+{{- end }}

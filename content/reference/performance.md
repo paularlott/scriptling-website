@@ -205,7 +205,7 @@ if key in data:
 # Also FAST - Single lookup with default
 value = data.get(key)
 if value is not None:
-    # Use value
+    print(value)
 ```
 
 ## General Tips

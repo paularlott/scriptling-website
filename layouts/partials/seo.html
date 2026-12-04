@@ -1,0 +1,161 @@
+{{- /* Canonical, Open Graph, Twitter card and schema.org JSON-LD. */ -}}
+{{- $p := .Site.Params -}}
+{{- $title := cond .IsHome ($p.homeTitle | default .Site.Title) (printf "%s - %s" .Title .Site.Title) -}}
+{{- $desc := .Description | default $p.description -}}
+{{- $image := $p.ogImage | absURL -}}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Scriptling: sandboxed, Python-like scripting for Go">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="author" content="{{ $p.author.name }}">
+
+{{- $author := dict
+  "@type" "Person"
+  "@id" (print .Site.BaseURL "#author")
+  "name" $p.author.name
+  "url" $p.author.url
+  "sameAs" $p.author.sameAs
+  "description" $p.author.description
+-}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" (print .Site.BaseURL "#website")
+  "name" .Site.Title
+  "url" .Site.BaseURL
+  "description" $p.description
+  "inLanguage" "en"
+  "publisher" (dict "@id" (print .Site.BaseURL "#author"))
+-}}
+{{- $graph := slice -}}
+
+{{- if .IsHome -}}
+  {{- $software := dict
+    "@type" "SoftwareApplication"
+    "@id" (print .Site.BaseURL "#software")
+    "name" .Site.Title
+    "description" $desc
+    "url" .Site.BaseURL
+    "image" ($p.ogImage | absURL)
+    "applicationCategory" "DeveloperApplication"
+    "operatingSystem" "Linux, macOS, Windows"
+    "programmingLanguage" "Go"
+    "license" "https://opensource.org/licenses/MIT"
+    "isAccessibleForFree" true
+    "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD")
+    "author" (dict "@id" (print .Site.BaseURL "#author"))
+    "downloadUrl" (print $p.githubURL "/releases")
+    "sameAs" (slice $p.githubURL $p.goPackageURL)
+  -}}
+  {{- /* Current release = first {{< version "vX.Y.Z" >}} in the changelog (newest first) */ -}}
+  {{- with site.GetPage "/docs/changelog" -}}
+    {{- $software = merge $software (dict "releaseNotes" .Permalink) -}}
+    {{- with index (findRESubmatch `version "v?([0-9][^"]*)"` .RawContent 1) 0 -}}
+      {{- $software = merge $software (dict "softwareVersion" (index . 1)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $graph = slice $website $author $software -}}
+  {{- with .Params.faq -}}
+    {{- $questions := slice -}}
+    {{- range . -}}
+      {{- $questions = $questions | append (dict
+        "@type" "Question"
+        "name" .q
+        "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify | htmlUnescape))
+      ) -}}
+    {{- end -}}
+    {{- $graph = $graph | append (dict "@type" "FAQPage" "@id" (print $.Site.BaseURL "#faq") "url" $.Site.BaseURL "mainEntity" $questions) -}}
+  {{- end -}}
+{{- else -}}
+  {{- /* Breadcrumb from the section ancestors down to this page */ -}}
+  {{- $crumbs := slice -}}
+  {{- $i := 1 -}}
+  {{- range .Ancestors.Reverse -}}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $i "name" (cond .IsHome "Home" .Title) "item" .Permalink) -}}
+    {{- $i = add $i 1 -}}
+  {{- end -}}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" $i "name" .Title "item" .Permalink) -}}
+  {{- $breadcrumb := dict "@type" "BreadcrumbList" "itemListElement" $crumbs -}}
+
+  {{- $article := dict
+    "@type" "TechArticle"
+    "@id" (print .Permalink "#article")
+    "headline" .Title
+    "description" $desc
+    "url" .Permalink
+    "mainEntityOfPage" .Permalink
+    "inLanguage" "en"
+    "image" $image
+    "author" (dict "@id" (print .Site.BaseURL "#author"))
+    "publisher" (dict "@id" (print .Site.BaseURL "#author"))
+    "isPartOf" (dict "@id" (print .Site.BaseURL "#website"))
+    "about" (dict "@type" "SoftwareApplication" "name" .Site.Title "url" .Site.BaseURL)
+  -}}
+  {{- with .Lastmod -}}{{- if not .IsZero -}}
+    {{- $article = merge $article (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}{{- end -}}
+  {{- with .Date -}}{{- if not .IsZero -}}
+    {{- $article = merge $article (dict "datePublished" (.Format "2006-01-02T15:04:05Z07:00")) -}}
+  {{- end -}}{{- end -}}
+  {{- /* Code samples: one SoftwareSourceCode per programming language fenced on the page.
+         Scriptling code is fenced as python; config/data formats are skipped. */ -}}
+  {{- $langs := dict
+    "python" (dict "@type" "ComputerLanguage" "name" "Scriptling" "url" .Site.BaseURL)
+    "go" (dict "@type" "ComputerLanguage" "name" "Go" "url" "https://go.dev/")
+    "bash" (dict "@type" "ComputerLanguage" "name" "Bash")
+    "sh" (dict "@type" "ComputerLanguage" "name" "Bash")
+    "php" (dict "@type" "ComputerLanguage" "name" "PHP")
+    "c" (dict "@type" "ComputerLanguage" "name" "C")
+    "dockerfile" (dict "@type" "ComputerLanguage" "name" "Dockerfile")
+  -}}
+  {{- $seen := dict -}}
+  {{- $code := slice -}}
+  {{- range findRESubmatch "(?m)^[ \\t]*```([A-Za-z0-9_+-]+)" .RawContent -}}
+    {{- with index $langs (lower (index . 1)) -}}
+      {{- if not (index $seen .name) -}}
+        {{- $seen = merge $seen (dict .name true) -}}
+        {{- $code = $code | append (dict
+          "@type" "SoftwareSourceCode"
+          "name" (printf "%s examples: %s" .name $.Title)
+          "programmingLanguage" .
+          "codeSampleType" "code snippet"
+          "url" $.Permalink
+          "author" (dict "@id" (print $.Site.BaseURL "#author"))
+        ) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $code -}}
+    {{- $article = merge $article (dict "hasPart" .) -}}
+  {{- end -}}
+  {{- if eq .Params.schemaType "ProfilePage" -}}
+    {{- /* About page: a profile of the author, not an article */ -}}
+    {{- $profile := dict
+      "@type" "ProfilePage"
+      "@id" (print .Permalink "#profile")
+      "name" .Title
+      "description" $desc
+      "url" .Permalink
+      "inLanguage" "en"
+      "isPartOf" (dict "@id" (print .Site.BaseURL "#website"))
+      "mainEntity" (dict "@id" (print .Site.BaseURL "#author"))
+      "about" (dict "@id" (print .Site.BaseURL "#software"))
+    -}}
+    {{- with .Lastmod -}}{{- if not .IsZero -}}
+      {{- $profile = merge $profile (dict "dateModified" (.Format "2006-01-02T15:04:05Z07:00")) -}}
+    {{- end -}}{{- end -}}
+    {{- $graph = slice $website $author $profile $breadcrumb -}}
+  {{- else -}}
+    {{- $graph = slice $website $author $article $breadcrumb -}}
+  {{- end -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

@@ -166,5 +166,6 @@ names match in any case, and text left over after the format raises `ValueError`
 ## See Also
 
 - [time](https://scriptling.dev/okf/scriptling-libraries/time-system/time.md) - Lower-level timestamp and time tuple functions, including `sleep()`
+- [zoneinfo](https://scriptling.dev/okf/scriptling-libraries/time-system/zoneinfo.md) - IANA time zones (`ZoneInfo("Europe/London")`) to use as `tzinfo`
 - [platform](https://scriptling.dev/okf/scriptling-libraries/time-system/platform.md) - Platform identifying data
 - [io](https://scriptling.dev/okf/scriptling-libraries/text-processing/io.md) - In-memory I/O streams

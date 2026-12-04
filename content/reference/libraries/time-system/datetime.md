@@ -161,5 +161,6 @@ names match in any case, and text left over after the format raises `ValueError`
 ## See Also
 
 - [time](../time/) - Lower-level timestamp and time tuple functions, including `sleep()`
+- [zoneinfo](../zoneinfo/) - IANA time zones (`ZoneInfo("Europe/London")`) to use as `tzinfo`
 - [platform](../platform/) - Platform identifying data
 - [io](../../text-processing/io/) - In-memory I/O streams

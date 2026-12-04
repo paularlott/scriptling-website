@@ -409,7 +409,7 @@ The runtime family is three packages, so an application links only what it regis
 
 | Package | Go package name | Libraries | Links |
 |---------|-----------------|-----------|-------|
-| `extlibs/runtime` | `runtime` (alias it if you also import Go's `runtime`) | `scriptling.runtime` (background tasks, server lifecycle) and `.sync`, `.sandbox`, `.jsonrpc`, `.mcp`, `.plugin` | No KV store, no WebSocket server, no `net/http` |
+| `extlibs/runtime` | `runtime` (alias it if you also import Go's `runtime`) | `scriptling.runtime` (background tasks, server lifecycle) and `.sync`, `.sandbox`, `.jsonrpc`, `.mcp`, `.plugin`; `concurrent.futures` | No KV store, no WebSocket server, no `net/http` |
 | `extlibs/runtime/kv` | `kv` | `scriptling.runtime.kv` | The KV store; independent of the rest of the family |
 | `extlibs/runtime/http` | `http` (alias it if you also import Go's `net/http`) | `scriptling.runtime.http` | The WebSocket server; imports the core package |
 
@@ -427,6 +427,7 @@ allowedPaths := []string{"/srv/app/data"}
 rthttp.Register(p, allowedPaths)                    // scriptling.runtime.http
 kv.Register(p, allowedPaths)                        // scriptling.runtime.kv
 scriptlingruntime.RegisterSync(p)                   // scriptling.runtime.sync
+scriptlingruntime.RegisterFutures(p)                // concurrent.futures
 scriptlingruntime.RegisterSandbox(p, allowedPaths)  // scriptling.runtime.sandbox
 scriptlingruntime.RegisterJSONRPC(p)                // scriptling.runtime.jsonrpc
 scriptlingruntime.RegisterMCP(p)                    // scriptling.runtime.mcp
@@ -442,6 +443,7 @@ scriptlingruntime.RegisterPlugin(p)                 // scriptling.runtime.plugin
 | `scriptling.runtime.jsonrpc` | `runtime.RegisterJSONRPC(p)` | Inbound: JSON-RPC methods |
 | `scriptling.runtime.mcp` | `runtime.RegisterMCP(p)` | Inbound: MCP tools, resources and prompts |
 | `scriptling.runtime.sync` | `runtime.RegisterSync(p)` | None (shared concurrency primitives) |
+| `concurrent.futures` | `runtime.RegisterFutures(p)` | Concurrent execution: `ThreadPoolExecutor` workers are background tasks, held to the background task and memory limits and the host's cancellation |
 | `scriptling.runtime.sandbox` | `runtime.RegisterSandbox(p, allowedPaths)` | Code execution in an isolated environment; `exec_file()` reads scripts within `allowedPaths` |
 | `scriptling.runtime.plugin` | `runtime.RegisterPlugin(p)` | Inbound: serves this script as a plugin |
 
@@ -725,5 +727,7 @@ scriptlingplugin.RegisterLibraries(p, pluginManager, scriptlingplugin.PolicyFrom
 - **Compiled in** (build tags `plugin_sqlite` / `plugin_sql` / `plugin_valkey` / `plugin_badgerdb`, or import the plugin packages and call `sqlite.RegisterInProcess(p, policy)`): registers regardless of the manager; a nil `pluginManager` is fine.
 - **External plugin binaries**: pass your `*plugin.Manager` (see [Plugin Manager](../../plugins/host-integration/)) and the proxy libraries register per instance.
 - **Neither**: nothing registers; scripts importing `scriptling.sqlite` fail with a named `unknown library` error.
+
+The SQLite plugin also brings [`sqlite3`](/reference/libraries/databases/sqlite3/), Python's DB-API module built on `scriptling.sqlite`, as a companion module: it registers wherever the plugin does (compiled in, `sqlite.RegisterInProcess`, or an external `sqlite` plugin), under the same allowed paths, and only when no library named `sqlite3` is registered already.
 
 The CLI is exactly this pattern: its `--plugin-dir` handling, exe-relative discovery and per-mode wiring are host choices, not library behaviour. Inside handler scripts, open a connection per run and let the environment's teardown collect it (`Connection` closes itself when instances are collected; explicit `conn.close()` is still good manners).

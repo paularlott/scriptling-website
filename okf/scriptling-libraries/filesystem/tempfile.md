@@ -22,6 +22,7 @@ The `tempfile` library creates temporary files and directories, similar to Pytho
 |----------|-------------|
 | `mkstemp(suffix="", prefix="tmp", dir=None)` | Create a temporary file and return its path. |
 | `mkdtemp(suffix="", prefix="tmp", dir=None)` | Create a temporary directory and return its path. |
+| `TemporaryDirectory(suffix="", prefix="tmp", dir=None, ignore_cleanup_errors=False, delete=True)` | Create a temporary directory that is removed when the `with` block ends. |
 | `gettempdir()` | Return the default temporary directory. |
 | `gettempprefix()` | Return the default prefix (`"tmp"`). |
 
@@ -67,6 +68,34 @@ scratch = tempfile.mkdtemp(prefix="build_")
 
 import shutil
 shutil.rmtree(scratch)  # clean up
+```
+
+### `TemporaryDirectory(suffix="", prefix="tmp", dir=None, ignore_cleanup_errors=False, delete=True)`
+
+Creates a temporary directory, as `mkdtemp` does, and returns an object whose `name` attribute is its path. Used with `with`, the path is bound by `as`, and the directory and everything in it are removed when the block ends, even when the block raised.
+
+**Parameters:**
+- `suffix`, `prefix`, `dir`: as for `mkstemp`.
+- `ignore_cleanup_errors` (`bool`, optional): Ignore errors while removing the directory. Default: `False`.
+- `delete` (`bool`, optional): Remove the directory when the `with` block ends. Default: `True`.
+
+**Returns:** a `TemporaryDirectory` object with a `name` attribute and a `cleanup()` method, which removes the directory. Calling `cleanup()` again does nothing.
+
+**Raises:** `PermissionError`, which the script cannot catch, if `dir` is outside the allowed paths; `OSError` if the directory cannot be removed and `ignore_cleanup_errors` is `False`.
+
+Removal never follows symbolic links: a link inside the directory is removed, never what it points to. Unlike Python, the directory is not removed when the object is garbage collected, so without `with`, call `cleanup()` yourself.
+
+```python
+import tempfile, os
+
+with tempfile.TemporaryDirectory(prefix="build_") as tmp:
+    os.write_file(os.path.join(tmp, "out.txt"), "hello")
+    print(os.listdir(tmp))  # ["out.txt"]
+# tmp and its contents are gone here
+
+td = tempfile.TemporaryDirectory()
+os.write_file(os.path.join(td.name, "data.txt"), "x")
+td.cleanup()
 ```
 
 ### `gettempdir()`

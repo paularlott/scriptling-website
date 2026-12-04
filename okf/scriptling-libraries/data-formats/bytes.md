@@ -87,7 +87,7 @@ len(b)       # 4
 `bytes` is **not** implicitly convertible to `str`. Mixing them in concatenation, comparison, or formatting raises a `TypeError`. Convert explicitly with `.decode()`:
 
 ```python
-b = bytes("hi")
+b = b"hi"
 
 # OK
 s = b.decode()              # "hi"
@@ -99,6 +99,34 @@ b + "y"
 ```
 
 For debug/print contexts (REPL display, `print()`, f-string interpolation without a format spec, `%s` formatting, error messages) a `bytes` value renders as its Python-style repr — e.g. `b'hi'` or `b'\x00\xff'` — so it can always be displayed without raising, and the output is recognisable as binary rather than text.
+
+## bytearray
+
+`bytearray` is the mutable form of `bytes`: you can change, add and remove bytes in place, which suits building a binary buffer piece by piece.
+
+```python
+buf = bytearray()              # empty
+buf = bytearray(4)             # four zero bytes
+buf = bytearray(b"hello")      # a copy of bytes
+buf = bytearray([72, 105])     # from ints 0-255
+buf = bytearray("café", "utf-8")
+```
+
+It supports indexing (an item is an `int`), slicing (a slice is a `bytearray`), item and slice assignment, `del`, `+`, `+=`, `*`, `in`, comparison with `bytes` and `bytearray`, iteration, and `len()`. The mutating methods are `append(int)`, `extend(iterable)`, `insert(i, int)`, `pop([i])`, `remove(int)`, `clear()`, `reverse()` and `copy()`. The read-only `bytes` methods (`decode()`, `hex()`, `find()`, `split()`, `startswith()`, `upper()` and the rest) work too, and those that give back bytes give back a `bytearray`, as in Python.
+
+```python
+buf = bytearray(b"hello")
+buf[0] = 72                    # 'H'
+buf += b" world"
+buf.append(33)                 # '!'
+buf[6:11] = b"there"
+print(buf)                     # bytearray(b'Hello there!')
+print(buf.decode(), len(buf))  # Hello there! 12
+
+data = bytes(buf)              # an immutable copy
+```
+
+A `bytearray` is not hashable, so it cannot be a dict key or set member, and `b"..." + bytearray(...)` is `bytes`, both as in Python. Library functions that take binary data expect `bytes`: pass `bytes(buf)`. A `bytearray` is held to the same size limit as any other value.
 
 ## See Also
 

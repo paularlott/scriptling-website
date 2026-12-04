@@ -27,6 +27,7 @@ General purpose utility libraries for common scripting tasks.
 | [scriptling.find](https://scriptling.dev/okf/scriptling-libraries/utilities/find.md) | Find files and directories by name, type, mtime, and size |
 | [scriptling.csv](https://scriptling.dev/okf/scriptling-libraries/utilities/csv.md) | CSV parsing and formatting (string-based) |
 | [scriptling.xml](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.md) | XML parsing and formatting (dict-based, string-only) |
+| [xml.etree.ElementTree](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.etree.elementtree.md) | XML element trees: parse, search with ElementPath, build and serialize |
 | [scriptling.sed](https://scriptling.dev/okf/scriptling-libraries/utilities/sed.md) | In-place file content replacement with literal strings or regex patterns |
 | [scriptling.secret](https://scriptling.dev/okf/scriptling-libraries/utilities/secret.md) | Resolve secrets through host-configured provider aliases |
 | [scriptling.wait_for](https://scriptling.dev/okf/scriptling-libraries/utilities/wait_for.md) | Wait for resources to become available |

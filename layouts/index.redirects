@@ -1,0 +1,15 @@
+{{- /* Cloudflare _redirects: a permanent redirect for each page alias, with and
+       without its trailing slash (Cloudflare matches the path exactly). */ -}}
+{{- $seen := dict -}}
+{{- range site.Pages -}}
+{{- $target := .RelPermalink -}}
+{{- range .Aliases -}}
+{{- $bare := strings.TrimSuffix "/" . -}}
+{{- range slice $bare (print $bare "/") -}}
+{{- if and (ne . $target) (not (index $seen .)) -}}
+{{- $seen = merge $seen (dict . true) }}
+{{ . }} {{ $target }} 301
+{{- end -}}
+{{- end -}}
+{{- end -}}
+{{- end }}

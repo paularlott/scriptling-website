@@ -353,6 +353,8 @@ if value is None:
 ## Type Checking
 
 ```python
+import math
+
 # type() returns the type, as in Python
 type(42)                  # <class 'int'>
 type(42) is int           # True

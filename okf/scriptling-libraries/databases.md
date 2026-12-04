@@ -20,13 +20,14 @@ Database libraries are plugins, not an unconditional part of every Scriptling bi
 
 1. Use the default `scriptling` build with all four compiled in, add only the matching build tags to a custom binary, or load external plugin executables.
 2. Before connecting, ensure the host policy permits the storage or endpoint: SQLite file paths and BadgerDB directories must be allowed, while SQLite `":memory:"` needs no path permission; SQL and Valkey endpoints must pass the host network policy.
-3. Choose [SQLite](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite.md) for an embedded relational file or private in-memory database; choose [SQL](https://scriptling.dev/okf/scriptling-libraries/databases/sql.md) for MySQL, MariaDB, or PostgreSQL over the network.
+3. Choose [SQLite](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite.md) for an embedded relational file or private in-memory database (Python code written for the standard `sqlite3` module runs on the plugin's [sqlite3](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite3.md) layer); choose [SQL](https://scriptling.dev/okf/scriptling-libraries/databases/sql.md) for MySQL, MariaDB, or PostgreSQL over the network.
 4. Use direct SQL for exact backend statements, or call `conn.get_orm()` for the dialect-aware common subset documented by the [Relational ORM](https://scriptling.dev/okf/scriptling-libraries/databases/orm.md).
 5. Choose [Valkey](https://scriptling.dev/okf/scriptling-libraries/databases/valkey.md) for a network key/value server or [BadgerDB](https://scriptling.dev/okf/scriptling-libraries/databases/badgerdb.md) for embedded key/value storage.
 
 | Library | Import | API | Deployment shape |
 |---------|--------|-----|------------------|
 | [SQLite](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite.md) | `scriptling.sqlite` | relational | embedded, pure Go |
+| [sqlite3](https://scriptling.dev/okf/scriptling-libraries/databases/sqlite3.md) | `sqlite3` | Python DB-API 2.0 | the SQLite plugin's Python-compatible module |
 | [SQL](https://scriptling.dev/okf/scriptling-libraries/databases/sql.md) | `scriptling.sql` | relational | MySQL, MariaDB, PostgreSQL servers |
 | [Valkey](https://scriptling.dev/okf/scriptling-libraries/databases/valkey.md) | `scriptling.valkey` | key/value | Valkey or Redis server |
 | [BadgerDB](https://scriptling.dev/okf/scriptling-libraries/databases/badgerdb.md) | `scriptling.badgerdb` | key/value | embedded BadgerDB |

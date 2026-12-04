@@ -66,6 +66,7 @@ These libraries provide server and concurrency functionality:
 | `scriptling.runtime.http`    | **HTTP SERVER** - Registers HTTP routes and handlers        |
 | `scriptling.runtime.kv`      | Key-value store - unbounded memory; persistent stores write files within `allowedPaths` |
 | `scriptling.runtime.sync`    | Concurrency primitives - safe but can cause deadlocks       |
+| `concurrent.futures`         | Thread pools - workers are background tasks under the same limits and cancellation |
 | `scriptling.runtime.sandbox` | **CODE EXECUTION** - Executes code in isolated environments |
 
 Each is registered on its own: `scriptling.runtime.kv` and `scriptling.runtime.http` live in their own packages (`extlibs/runtime/kv`, `extlibs/runtime/http`) and the rest in `extlibs/runtime`, so a host grants exactly the pieces it registers. `kv.Register`, `http.Register` and `runtime.RegisterSandbox` all take `allowedPaths` for `kv.open()`, `static()` and `exec_file()`: `nil` is unrestricted, `[]string{}` denies every path, and a refused path raises the same uncatchable `PermissionError` as the filesystem libraries. See [Runtime Libraries](/docs/go-integration/library-registration/#runtime-libraries).

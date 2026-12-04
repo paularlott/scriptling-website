@@ -643,7 +643,7 @@ import scriptling.net.gossip as gossip
 
 cluster = gossip.create(
     bind_addr="0.0.0.0:8000",
-    encryption_key="32-byte-key-here-1234567890ab",
+    encryption_key="0123456789abcdef0123456789abcdef",  # 16, 24 or 32 bytes
     compression=True,
     bearer_token="secret-token"
 )

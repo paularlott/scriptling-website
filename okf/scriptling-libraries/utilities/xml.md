@@ -119,3 +119,4 @@ os.write_file("config.xml", xml.dumps(data, indent="  "))
 - [yaml](https://scriptling.dev/okf/scriptling-libraries/data-formats/yaml.md): YAML parsing
 - [toml](https://scriptling.dev/okf/scriptling-libraries/data-formats/toml.md): TOML parsing
 - [scriptling.csv](https://scriptling.dev/okf/scriptling-libraries/utilities/csv.md): CSV parsing and formatting
+- [xml.etree.ElementTree](https://scriptling.dev/okf/scriptling-libraries/utilities/xml.etree.elementtree.md): Python's element tree API, for navigating and editing XML as a tree

@@ -40,7 +40,7 @@ Opens a SQLite database and returns a [`Connection`](#connection).
 - `path`: the database file. `":memory:"` (the default) opens a private in-memory database, which needs no file and is always allowed by the security policy.
 - `timeout_ms`: how long a writer waits for a lock held by another connection before failing (`busy_timeout`).
 
-The path must fall inside the host's `--allowed-paths` when one is configured.
+The path must fall inside the host's `--allowed-paths` when one is configured. The same check applies to files named in SQL: `ATTACH DATABASE` and `VACUUM INTO` are refused for a file outside the allowed paths, and for a file name computed in SQL or passed as a parameter.
 
 ## Connection
 
@@ -110,5 +110,6 @@ builder.
 
 ## See Also
 
+- [sqlite3](../sqlite3/): Python's `sqlite3` (DB-API 2.0) module, registered with this plugin
 - [SQL](../sql/): the same API over MySQL, MariaDB and PostgreSQL
 - [Database Libraries](./): all four backends, two API shapes

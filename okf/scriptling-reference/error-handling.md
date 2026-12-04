@@ -32,7 +32,7 @@ finally:
     print("Cleanup code here")
 ```
 
-`except` catches both runtime errors raised by the interpreter (type errors, missing names, bad indexes, division by zero), whose exception type is [inferred from the error message](#automatic-exception-type-inference), and exceptions raised explicitly with `raise`. The exceptions are `SystemExit` (see [SystemExit Exception](#systemexit-exception)), a `PermissionError` from a host security restriction (such as a path outside `--allowed-paths`), and the host stopping the script (an execution timeout, a cancellation or the memory limit): these pass every `except` clause, and a `with` block cannot suppress them, even when `__exit__` returns `True` or the block is `contextlib.suppress(...)`. `finally` blocks still run.
+`except` catches both runtime errors raised by the interpreter (type errors, missing names, bad indexes, division by zero), whose exception type is [inferred from the error message](#automatic-exception-type-inference), and exceptions raised explicitly with `raise`. The exceptions are `SystemExit` (see [SystemExit Exception](#systemexit-exception)), a `PermissionError` from a host security restriction (such as a path outside `--allowed-paths`), and the host stopping the script (an execution timeout, a cancellation or the memory limit): these pass every `except` clause, and a `with` block cannot suppress them, even when `__exit__` returns `True` or the block is `contextlib.suppress(...)`. `finally` blocks still run. A `PermissionError` from the operating system, such as a file inside the allowed paths that your user cannot read, is an ordinary `OSError` and is caught as in Python, as is one raised with `raise PermissionError(...)`.
 
 ### Try/Except/Else
 
@@ -263,8 +263,8 @@ When you catch an exception with `as e`, you can access its properties:
 try:
     result = 10 / 0
 except Exception as e:
-    print("Type: " + type(e))       # Type: ZeroDivisionError
-    print("Message: " + str(e))     # Message: division by zero
+    print("Type: " + type(e).__name__)  # Type: ZeroDivisionError
+    print("Message: " + str(e))         # Message: division by zero
 ```
 
 ## Common Patterns

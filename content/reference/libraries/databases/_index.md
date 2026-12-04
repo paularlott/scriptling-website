@@ -15,13 +15,14 @@ Database libraries are plugins, not an unconditional part of every Scriptling bi
 
 1. Use the default `scriptling` build with all four compiled in, add only the matching build tags to a custom binary, or load external plugin executables.
 2. Before connecting, ensure the host policy permits the storage or endpoint: SQLite file paths and BadgerDB directories must be allowed, while SQLite `":memory:"` needs no path permission; SQL and Valkey endpoints must pass the host network policy.
-3. Choose [SQLite](sqlite/) for an embedded relational file or private in-memory database; choose [SQL](sql/) for MySQL, MariaDB, or PostgreSQL over the network.
+3. Choose [SQLite](sqlite/) for an embedded relational file or private in-memory database (Python code written for the standard `sqlite3` module runs on the plugin's [sqlite3](sqlite3/) layer); choose [SQL](sql/) for MySQL, MariaDB, or PostgreSQL over the network.
 4. Use direct SQL for exact backend statements, or call `conn.get_orm()` for the dialect-aware common subset documented by the [Relational ORM](orm/).
 5. Choose [Valkey](valkey/) for a network key/value server or [BadgerDB](badgerdb/) for embedded key/value storage.
 
 | Library | Import | API | Deployment shape |
 |---------|--------|-----|------------------|
 | [SQLite](sqlite/) | `scriptling.sqlite` | relational | embedded, pure Go |
+| [sqlite3](sqlite3/) | `sqlite3` | Python DB-API 2.0 | the SQLite plugin's Python-compatible module |
 | [SQL](sql/) | `scriptling.sql` | relational | MySQL, MariaDB, PostgreSQL servers |
 | [Valkey](valkey/) | `scriptling.valkey` | key/value | Valkey or Redis server |
 | [BadgerDB](badgerdb/) | `scriptling.badgerdb` | key/value | embedded BadgerDB |

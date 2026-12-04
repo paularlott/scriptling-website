@@ -36,22 +36,18 @@ Encodes a Scriptling value to TOON format.
 import scriptling.toon as toon
 
 # Encode a dictionary
-data = {"name": "Alice", "age": 30, "active": true}
+data = {"name": "Alice", "age": 30, "active": True}
 text = toon.encode(data)
 print(text)
-# name: Alice
-# age: 30
 # active: true
+# age: 30
+# name: Alice
 
 # Encode a list
 items = [1, 2, 3, 4, 5]
 text = toon.encode(items)
 print(text)
-# - 1
-# - 2
-# - 3
-# - 4
-# - 5
+# [5]: 1,2,3,4,5
 ```
 
 ### `decode(text)`

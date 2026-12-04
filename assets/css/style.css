@@ -238,6 +238,11 @@ tr:nth-child(odd) {
   z-index: 2;
 }
 
+/* Hero headline is an h2 (the page's single h1 is the big title) but keeps h1 sizing */
+.hero-content h2 {
+  @apply text-3xl font-bold mt-0 mb-6;
+}
+
 .feature-row h2 {
   margin-top: 0;
 }

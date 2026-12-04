@@ -16,29 +16,29 @@ Know the import name? Jump to the [A–Z list of every library](#all-libraries-a
 
 Modules that mirror Python's standard library, grouped by subject:
 
-- [Data Formats](data-formats/): json, yaml, toml, msgpack, bytes
-- [Text Processing](text-processing/): re, string, html, html.parser, difflib, shlex, textwrap, io
+- [Data Formats](data-formats/): json, yaml, toml, msgpack, bytes and bytearray, struct, ast
+- [Text Processing](text-processing/): re, string, html, html.parser, difflib, shlex, textwrap, pprint, io
 - [Math & Numbers](math-numbers/): math, random, statistics, decimal, base64, hashlib, hmac, uuid, secrets
 - [Collections & Iteration](collections-iteration/): collections, itertools, functools, contextlib
-- [Time & System](time-system/): time, datetime, platform, sys, logging
+- [Time & System](time-system/): time, datetime, zoneinfo, platform, sys, logging, traceback
 - [File System](filesystem/): os, os.path, pathlib, glob, fs, shutil, tempfile, tarfile, zipfile
 - [HTTP & Process](http-process/): requests, scriptling.oauth, urllib.parse, subprocess
 
-Libraries come in two tiers. The *standard* libraries (json, re, time, datetime, math, random, statistics, base64, hashlib, hmac, secrets, uuid, string, html, html.parser, shlex, textwrap, difflib, io, urllib and urllib.parse, collections, itertools, functools, contextlib, operator, bisect, heapq, abc, decimal, copy, enum, dataclasses, typing, msgpack, and csv and xml, also importable as scriptling.csv and scriptling.xml) have no access to the host and are registered together by `stdlib.RegisterAll`. Everything else, `platform` included because it reveals the host name, is an *extension* library: each lives in its own Go package and is registered one by one, because it reaches the file system, network, processes or host, or is heavy enough (`yaml`, `toml`, templates) to be opt-in. See [Availability](#availability).
+Libraries come in two tiers. The *standard* libraries (json, re, time, datetime, math, random, statistics, base64, hashlib, hmac, secrets, uuid, string, html, html.parser, shlex, textwrap, pprint, traceback, difflib, io, urllib and urllib.parse, collections, itertools, functools, contextlib, operator, bisect, heapq, abc, decimal, copy, enum, dataclasses, typing, msgpack, ast, struct, zoneinfo, xml.etree.ElementTree, and csv and xml, also importable as scriptling.csv and scriptling.xml) have no access to the host and are registered together by `stdlib.RegisterAll`. Everything else, `platform` included because it reveals the host name, is an *extension* library: each lives in its own Go package and is registered one by one, because it reaches the file system, network, processes or host, or is heavy enough (`yaml`, `toml`, templates) to be opt-in. See [Availability](#availability).
 
 ## Scriptling Libraries
 
 The `scriptling.*` libraries provide functionality beyond Python's standard library:
 
 - [AI](ai/): LLM clients, agents, memory, tool schemas
-- [Databases](databases/): SQLite, SQL, Valkey, BadgerDB, and the ORM
+- [Databases](databases/): SQLite (also through Python's `sqlite3` API), SQL, Valkey, BadgerDB, and the ORM
 - [MCP](mcp/): MCP clients and tool authoring
 - [Messaging](messaging/): Telegram, Discord, Slack, console
 - [Networking](networking/): Gossip, multicast, unicast, DNS, WebSocket, Mercure
 - [Packages](package/): Read files and metadata from loaded app/plugin bundles
 - [Plugins](plugin/): Control library for executable plugins
 - [Provisioning](provisioning/): Files, downloads, commands and packages, as the user or as root
-- [Runtime](runtime/): Background tasks, HTTP, JSON-RPC, MCP, KV, sync, sandbox
+- [Runtime](runtime/): Background tasks, `concurrent.futures`, HTTP, JSON-RPC, MCP, KV, sync, sandbox
 - [Templates](template/): Go-powered HTML and text templates
 - [Utilities](utilities/): Console, containers, Nomad, grep, find, CSV, XML, secrets, and more
 

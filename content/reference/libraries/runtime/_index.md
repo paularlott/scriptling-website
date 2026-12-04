@@ -22,6 +22,7 @@ Libraries for runtime functionality including background task execution, HTTP se
 | [scriptling.runtime.sync](sync/) | Named cross-environment concurrency primitives |
 | [scriptling.runtime.sandbox](sandbox/) | Isolated script execution environments |
 | [scriptling.runtime.mcp](mcp/) | Register MCP tools via decorators |
+| [concurrent.futures](concurrent.futures/) | Python-compatible `ThreadPoolExecutor` and futures, built on background tasks |
 
 ## Quick Start
 
@@ -43,7 +44,7 @@ print(store.get("key"))
 
 ## Registration
 
-The runtime libraries are registered one at a time. `scriptling.runtime.kv` (package `extlibs/runtime/kv`) and `scriptling.runtime.http` (package `extlibs/runtime/http`) have packages of their own; the rest are in `extlibs/runtime`. Each sub-library registered on the same interpreter is also an attribute of `scriptling.runtime`, so `import scriptling.runtime as rt; rt.kv` works when `scriptling.runtime.kv` is registered. The CLI registers all of them; disable one with `--disable-lib scriptling.runtime.kv` (and so on), or the parent and all of its sub-libraries except `scriptling.runtime.plugin` (disabled by its own name) with `--disable-lib scriptling.runtime`. See [Runtime Libraries](/docs/go-integration/library-registration/#runtime-libraries).
+The runtime libraries are registered one at a time. `scriptling.runtime.kv` (package `extlibs/runtime/kv`) and `scriptling.runtime.http` (package `extlibs/runtime/http`) have packages of their own; the rest are in `extlibs/runtime`. Each sub-library registered on the same interpreter is also an attribute of `scriptling.runtime`, so `import scriptling.runtime as rt; rt.kv` works when `scriptling.runtime.kv` is registered. The CLI registers all of them; disable one with `--disable-lib scriptling.runtime.kv` (and so on), or the parent and all of its sub-libraries except `scriptling.runtime.plugin` (disabled by its own name) with `--disable-lib scriptling.runtime`. [`concurrent.futures`](concurrent.futures/) is registered with the same package's `runtime.RegisterFutures(p)`; its workers are background tasks, and `--disable-lib scriptling.runtime` removes it too (or `--disable-lib concurrent.futures` alone). See [Runtime Libraries](/docs/go-integration/library-registration/#runtime-libraries).
 
 ## See Also
 

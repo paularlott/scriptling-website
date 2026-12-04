@@ -61,7 +61,7 @@ Use `--list-libs` to print the CLI's built-in library inventory and exit:
 scriptling --list-libs
 ```
 
-The list covers the standard libraries (including `msgpack`) and the top-level extension libraries, but it is not exhaustive: some libraries the CLI registers are not printed. They include the `scriptling.runtime` sub-libraries (`scriptling.runtime.http`, `.kv`, `.sync`, `.sandbox`, `.jsonrpc`, `.mcp`, `.plugin`), `tempfile`, `shutil`, `zipfile`, `tarfile`, `scriptling.find` and `scriptling.ai.memory`. Each of these can still be disabled by name.
+The list covers the standard libraries (including `msgpack`) and the top-level extension libraries (including `concurrent.futures`), but it is not exhaustive: some libraries the CLI registers are not printed. They include the `scriptling.runtime` sub-libraries (`scriptling.runtime.http`, `.kv`, `.sync`, `.sandbox`, `.jsonrpc`, `.mcp`, `.plugin`), `tempfile`, `shutil`, `zipfile`, `tarfile`, `scriptling.find` and `scriptling.ai.memory`. Each of these can still be disabled by name.
 
 When combined with `--disable-lib`, named libraries are excluded from the reported inventory:
 
@@ -93,7 +93,11 @@ The runtime sub-libraries can be disabled one at a time, leaving the rest of the
 scriptling --disable-lib scriptling.runtime.kv script.py
 
 # Remove scriptling.runtime and its http, kv, sync, sandbox, jsonrpc and mcp sub-libraries
+# (and concurrent.futures, whose workers are runtime background tasks)
 scriptling --disable-lib scriptling.runtime script.py
+
+# Keep the runtime, but no ThreadPoolExecutor
+scriptling --disable-lib concurrent.futures script.py
 ```
 
 `scriptling.runtime.plugin` is registered separately and is disabled only by its own name.

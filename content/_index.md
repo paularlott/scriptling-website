@@ -3,6 +3,44 @@ title: Scriptling
 layout: index
 description: Python-like embedded scripting for Go and AI agents, with host-controlled capabilities for filesystem, network, processes, libraries, and application APIs.
 tags: [home]
+# Rendered by the faq shortcode and published as FAQPage structured data (layouts/partials/seo.html).
+faq:
+  - q: What is Scriptling?
+    a: >-
+      Scriptling is a sandboxed, Python-like scripting language written in Go. You can embed its
+      interpreter in a Go application, run scripts with the `scriptling` command-line tool, or serve
+      scripts to AI assistants as an MCP server. It is open source under the MIT License and free to use.
+  - q: Is Scriptling the same as Python?
+    a: >-
+      No. Scriptling uses Python 3 syntax and many of Python's built-ins and standard library modules,
+      but it is its own interpreter, not CPython. It has no `eval()`, `exec()` or `open()`, no
+      `async`/`await`, no multiple inheritance or metaclasses, and it can't load C extensions or `pip`
+      packages. See [Differences from Python](/reference/python-differences/) for the full list and the
+      alternatives.
+  - q: How is Scriptling sandboxed?
+    a: >-
+      When you embed Scriptling, a new interpreter starts with no libraries at all: your Go code
+      registers only the ones its scripts may use, so a script can't reach files, the network or other
+      programs unless you allow it. The `scriptling` command-line tool is more permissive by default and
+      includes file, network and subprocess access; restrict it with `--allowed-paths`,
+      `--network-policy` and `--no-subprocess`. See the [Security Guide](/docs/security/).
+  - q: How do I embed Scriptling in a Go application?
+    a: >-
+      Add it with `go get github.com/paularlott/scriptling`, create an interpreter with
+      `scriptling.New()`, register the libraries you want (for example `stdlib.RegisterAll(p)`) and run
+      code with `p.Eval(...)`. You can also expose your own Go functions and libraries to scripts. See
+      [Getting started with embedding](/docs/quick-start/embedding/).
+  - q: Can AI assistants run Scriptling code?
+    a: >-
+      Yes. In [MCP server mode](/docs/cli/mcp-server/) the `scriptling` command exposes your scripts as
+      tools with `--mcp-tools`, and `--mcp-exec-script` lets an assistant run Scriptling code directly.
+      Scripts can also call OpenAI-compatible models and other MCP servers through the `scriptling.ai`
+      and `scriptling.mcp` libraries.
+  - q: How do I install Scriptling?
+    a: >-
+      On macOS or Linux, run `brew install paularlott/tap/scriptling`. Binaries for Linux, macOS and
+      Windows are on [GitHub Releases](https://github.com/paularlott/scriptling/releases). See
+      [Getting started with the CLI](/docs/quick-start/cli/).
 ---
 
 {{< big-title
@@ -39,7 +77,7 @@ tags: [home]
     is4=true
   >}}
   ## Secure & Sandboxed
-  No direct filesystem or network access unless explicitly enabled. Configurable security with path restrictions, network access control, and execution timeouts.
+  When embedded, scripts can use only the libraries your Go code registers, so they can't reach files, the network or other programs unless you allow it, and you set their time limits. The CLI turns file, network and subprocess access on by default; restrict it with allowed paths, a network policy and `--no-subprocess`.
   {{< /feature-row >}}
 {{< /feature-grid >}}
 
@@ -123,3 +161,9 @@ Scriptling is an open-source (MIT License) scripting language that bridges the g
 - **Sandboxed Execution** - Run untrusted code with configurable security
 - **MCP Servers** - Build Model Context Protocol servers for LLM tools
 - **Developer Tooling** - [VSCode extension](https://marketplace.visualstudio.com/items?itemName=PaulArlott.scriptling) with syntax highlighting and language support
+
+---
+
+## Frequently Asked Questions
+
+{{< faq >}}

@@ -21,29 +21,29 @@ Know the import name? Jump to the [A–Z list of every library](#all-libraries-a
 
 Modules that mirror Python's standard library, grouped by subject:
 
-- [Data Formats](https://scriptling.dev/okf/scriptling-libraries/data-formats.md): json, yaml, toml, msgpack, bytes
-- [Text Processing](https://scriptling.dev/okf/scriptling-libraries/text-processing.md): re, string, html, html.parser, difflib, shlex, textwrap, io
+- [Data Formats](https://scriptling.dev/okf/scriptling-libraries/data-formats.md): json, yaml, toml, msgpack, bytes and bytearray, struct, ast
+- [Text Processing](https://scriptling.dev/okf/scriptling-libraries/text-processing.md): re, string, html, html.parser, difflib, shlex, textwrap, pprint, io
 - [Math & Numbers](https://scriptling.dev/okf/scriptling-libraries/math-numbers.md): math, random, statistics, decimal, base64, hashlib, hmac, uuid, secrets
 - [Collections & Iteration](https://scriptling.dev/okf/scriptling-libraries/collections-iteration.md): collections, itertools, functools, contextlib
-- [Time & System](https://scriptling.dev/okf/scriptling-libraries/time-system.md): time, datetime, platform, sys, logging
+- [Time & System](https://scriptling.dev/okf/scriptling-libraries/time-system.md): time, datetime, zoneinfo, platform, sys, logging, traceback
 - [File System](https://scriptling.dev/okf/scriptling-libraries/filesystem.md): os, os.path, pathlib, glob, fs, shutil, tempfile, tarfile, zipfile
 - [HTTP & Process](https://scriptling.dev/okf/scriptling-libraries/http-process.md): requests, scriptling.oauth, urllib.parse, subprocess
 
-Libraries come in two tiers. The *standard* libraries (json, re, time, datetime, math, random, statistics, base64, hashlib, hmac, secrets, uuid, string, html, html.parser, shlex, textwrap, difflib, io, urllib and urllib.parse, collections, itertools, functools, contextlib, operator, bisect, heapq, abc, decimal, copy, enum, dataclasses, typing, msgpack, and csv and xml, also importable as scriptling.csv and scriptling.xml) have no access to the host and are registered together by `stdlib.RegisterAll`. Everything else, `platform` included because it reveals the host name, is an *extension* library: each lives in its own Go package and is registered one by one, because it reaches the file system, network, processes or host, or is heavy enough (`yaml`, `toml`, templates) to be opt-in. See [Availability](#availability).
+Libraries come in two tiers. The *standard* libraries (json, re, time, datetime, math, random, statistics, base64, hashlib, hmac, secrets, uuid, string, html, html.parser, shlex, textwrap, pprint, traceback, difflib, io, urllib and urllib.parse, collections, itertools, functools, contextlib, operator, bisect, heapq, abc, decimal, copy, enum, dataclasses, typing, msgpack, ast, struct, zoneinfo, xml.etree.ElementTree, and csv and xml, also importable as scriptling.csv and scriptling.xml) have no access to the host and are registered together by `stdlib.RegisterAll`. Everything else, `platform` included because it reveals the host name, is an *extension* library: each lives in its own Go package and is registered one by one, because it reaches the file system, network, processes or host, or is heavy enough (`yaml`, `toml`, templates) to be opt-in. See [Availability](#availability).
 
 ## Scriptling Libraries
 
 The `scriptling.*` libraries provide functionality beyond Python's standard library:
 
 - [AI](https://scriptling.dev/okf/scriptling-libraries/ai.md): LLM clients, agents, memory, tool schemas
-- [Databases](https://scriptling.dev/okf/scriptling-libraries/databases.md): SQLite, SQL, Valkey, BadgerDB, and the ORM
+- [Databases](https://scriptling.dev/okf/scriptling-libraries/databases.md): SQLite (also through Python's `sqlite3` API), SQL, Valkey, BadgerDB, and the ORM
 - [MCP](https://scriptling.dev/okf/scriptling-libraries/mcp.md): MCP clients and tool authoring
 - [Messaging](https://scriptling.dev/okf/scriptling-libraries/messaging.md): Telegram, Discord, Slack, console
 - [Networking](https://scriptling.dev/okf/scriptling-libraries/networking.md): Gossip, multicast, unicast, DNS, WebSocket, Mercure
 - [Packages](https://scriptling.dev/okf/scriptling-libraries/package.md): Read files and metadata from loaded app/plugin bundles
 - [Plugins](https://scriptling.dev/okf/scriptling-libraries/plugin.md): Control library for executable plugins
 - [Provisioning](https://scriptling.dev/okf/scriptling-libraries/provisioning.md): Files, downloads, commands and packages, as the user or as root
-- [Runtime](https://scriptling.dev/okf/scriptling-libraries/runtime.md): Background tasks, HTTP, JSON-RPC, MCP, KV, sync, sandbox
+- [Runtime](https://scriptling.dev/okf/scriptling-libraries/runtime.md): Background tasks, `concurrent.futures`, HTTP, JSON-RPC, MCP, KV, sync, sandbox
 - [Templates](https://scriptling.dev/okf/scriptling-libraries/template.md): Go-powered HTML and text templates
 - [Utilities](https://scriptling.dev/okf/scriptling-libraries/utilities.md): Console, containers, Nomad, grep, find, CSV, XML, secrets, and more
 
