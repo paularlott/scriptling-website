@@ -70,7 +70,7 @@ Creates an AI agent with automatic tool execution.
 **Parameters:**
 
 - `client` (`AIClient`): AI client instance from `ai.Client()`.
-- `tools` (`ToolRegistry`, optional): Tool registry with available tools. Default: `None`.
+- `tools` (`ToolRegistry`, optional): Tool registry with available tools. Default: `None`. Tools the script defines with `@mcp.tool` are added with [`add_mcp_tools()`](https://scriptling.dev/okf/scriptling-libraries/ai/tools.md#registryadd_mcp_tools).
 - `system_prompt` (`str`, optional): System prompt for the agent. Default: `""`.
 - `model` (`str`, optional): Model to use. Default: `""`.
 - `memory` (memory object, optional): Memory store from `memory.new()`: see [Memory Integration](#memory-integration). Default: `None`.

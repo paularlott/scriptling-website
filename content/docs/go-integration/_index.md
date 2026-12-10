@@ -22,7 +22,7 @@ New to embedding? The [Go embedding quick start](/docs/quick-start/embedding/) r
 4. Extending in Go: pick an API (see below), then follow its pages.
    - **Native API**: [overview](native/), [functions](native-functions/), [classes](native-classes/), [libraries](native-libraries/).
    - **Builder API**: [overview](builder/), [functions](builder-functions/), [libraries](builder-libraries/), [classes](builder-classes/), [instantiation](builder-instantiation/) (one library template, per-environment config).
-5. Further topics: [Library Loader Chain](loader-chain/), [Plugin Manager](/docs/plugins/host-integration/) (executable plugins in an embedded host), [Documenting Extensions](documentation/), [Checking Script Requirements](script-metadata/), [Linting](lint/), [GC Release Hooks](gc-release-hooks/).
+5. Further topics: [Library Loader Chain](loader-chain/), [Plugin Manager](/docs/plugins/host-integration/) (executable plugins in an embedded host), [Documenting Extensions](documentation/), [Checking Script Requirements](script-metadata/), [Linting](lint/), [GC Release Hooks](gc-release-hooks/), [Decorated Tools in Your Own Host](decorated-tools/).
 
 To run Scriptling itself as a server instead of embedding it, use the [CLI server guides](/docs/cli/).
 

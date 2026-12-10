@@ -99,6 +99,7 @@ When the task involves MCP servers or an agent loop:
 - Connect to an MCP server with `mcp.Client(target, namespace="x")`; every client needs a distinct `namespace` (it prefixes tool names like `x__tool` and routes skill URIs). HTTP requests time out after 30 seconds by default; pass `timeout=<seconds>` for a server whose tools are slower. Use `sys.executable` as the target to relaunch the running interpreter as a stdio server.
 - Build agents with `import scriptling.ai.agent as agent`; `Agent(client, tools=..., mcp_servers=[...])` registers every server's tools under their namespaced names and lists the servers' skills in the system prompt, fetched on demand through the agent's `get_skill` tool. A failing tool handler does not kill the turn: the error comes back as a tool result the model can see and retry.
 - `ai.ToolRegistry().add_schema(name, description, schema, handler)` registers a tool with a full JSON Schema (use it for schemas that arrive from MCP servers).
+- `ai.ToolRegistry().add_mcp_tools()` registers the functions the script decorates with `@mcp.tool`, with their schemas, so an `Agent` can call them.
 - When writing an MCP server's decorated `.py` files, `@mcp.tool`, `@mcp.resource` (static or `template=True`), `@mcp.prompt` and `@mcp.skill` all work in one file; `import scriptling.runtime.mcp as mcp` first.
 - Package an MCP app with `scriptling pack -o app.zip <dir>` (tools/, resources/, prompts/, skills/ are served by convention) and check the artifact with `scriptling pack --list app.zip`.
 

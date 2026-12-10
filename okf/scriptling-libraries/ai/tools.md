@@ -33,6 +33,7 @@ The standalone `scriptling.ai.tools` import is conditionally registered and is n
 |--------|-------------|
 | `add(name, description, params, handler)` | Register a tool. |
 | `add_schema(name, description, schema, handler)` | Register a tool with a full JSON Schema. |
+| `add_mcp_tools()` | Register the tools the script defines with `@mcp.tool`. |
 | `build()` | Build OpenAI-compatible tool schemas from the registered tools. |
 | `get_handler(name)` | Get the handler function for a registered tool. |
 
@@ -109,9 +110,34 @@ registry.add_schema("shop__search", "Search products", {
 }, search_products)
 ```
 
+### `registry.add_mcp_tools()`
+
+Registers every function the script decorates with [`@mcp.tool`](https://scriptling.dev/okf/scriptling-libraries/runtime/mcp.md), so the same tools a script serves over MCP can be handed to an [`Agent`](https://scriptling.dev/okf/scriptling-libraries/ai/agent.md). Each tool's schema comes from the decorator and the function's signature, as the MCP server would list it: types and descriptions from `params`, and a parameter is required when it has no default. Resources, prompts and plain functions are not added. Call it after the decorated functions are defined. A tool already registered under the same name is replaced.
+
+When the model calls a tool, its arguments reach the function as keyword arguments, each converted to its declared type (an `int` parameter gets an `int`, a `float` parameter a `float`). The function answers by returning a value or with `tool.return_string`, `return_object`, `return_structured` or `return_error` from [`scriptling.mcp.tool`](https://scriptling.dev/okf/scriptling-libraries/mcp/tool.md). `return_error` and an exception reach the model as an error.
+
+**Returns:** `int`: the number of tools added.
+
+```python
+import scriptling.ai as ai
+import scriptling.ai.agent as agent
+import scriptling.runtime.mcp as mcp
+
+@mcp.tool("Add tags to a work request", params={
+    "request": {"type": "int", "description": "Work request number"},
+    "tags": {"type": "array:string", "description": "Tag names"},
+})
+def add_tags(request, tags):
+    return {"request": request, "tags": tags}
+
+tools = ai.ToolRegistry()
+tools.add_mcp_tools()
+bot = agent.Agent(client, tools=tools, model="gpt-4o")
+```
+
 ### `registry.build()`
 
-Builds OpenAI-compatible tool schemas from the tools registered via `add()` and `add_schema()`. The result is suitable to pass directly to a client completion request's `tools` argument, or to an `Agent` via its `tools=` argument.
+Builds OpenAI-compatible tool schemas from the tools registered via `add()`, `add_schema()` and `add_mcp_tools()`. The result is suitable to pass directly to a client completion request's `tools` argument, or to an `Agent` via its `tools=` argument.
 
 **Returns:** `list`: a list of tool schema `dict` values, each with `type`, `function.name`, `function.description`, and a JSON-Schema `function.parameters` object (with `required` derived from which parameters were marked optional).
 

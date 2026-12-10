@@ -16,6 +16,15 @@ type: Guide
 
 ## December 2026
 
+### v0.46.1
+
+
+**added**
+
+- Go API: [`extlibs/mcp/decorated`](https://scriptling.dev/okf/scriptling-docs/go-integration/decorated-tools.md) finds the tools a script defines with `@mcp.tool` and calls them in an interpreter the host sets up, with its own libraries and limits: `ToolsFromInterpreter`, `DecodeTool` and `CallTool`. The `scriptling --mcp-tools` server now uses the same code
+- [`ToolRegistry.add_mcp_tools()`](https://scriptling.dev/okf/scriptling-libraries/ai/tools.md#registryadd_mcp_tools) adds the tools a script defines with `@mcp.tool` to a registry, so an `Agent` can call them with typed arguments
+
+
 ### v0.46.0
 
 
