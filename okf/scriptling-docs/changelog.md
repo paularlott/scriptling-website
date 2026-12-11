@@ -16,6 +16,16 @@ type: Guide
 
 ## December 2026
 
+### v0.46.2
+
+
+**changed**
+
+- Build with Go 1.27.5
+
+
+---
+
 ### v0.46.1
 
 

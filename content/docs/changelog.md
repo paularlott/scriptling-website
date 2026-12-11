@@ -8,6 +8,14 @@ nav-skip: true
 
 ## December 2026
 
+{{< version "v0.46.2" >}}
+
+{{< changelog-item "changed" >}}
+- Build with Go 1.27.5
+{{< /changelog-item >}}
+
+---
+
 {{< version "v0.46.1" >}}
 
 {{< changelog-item "added" >}}
