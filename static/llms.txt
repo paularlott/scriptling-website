@@ -183,7 +183,7 @@ Fetchable markdown (OKF 0.2) — each bundle's index.md lists its concepts:
 - [scriptling.messaging.slack](https://scriptling.dev/okf/scriptling-libraries/messaging/slack.md): Slack Bot API client using Socket Mode for real-time events.
 - [scriptling.messaging.telegram](https://scriptling.dev/okf/scriptling-libraries/messaging/telegram.md): Telegram Bot API client for building bots on the Telegram platform.
 - [Messaging](https://scriptling.dev/okf/scriptling-libraries/messaging.md): Platform-agnostic bot framework for Telegram, Discord, Slack, and Console.
-- [Node Groups & Leader Election](https://scriptling.dev/okf/scriptling-libraries/networking/gossip/coordination.md): Metadata-criteria node groups and quorum-based leader election on a scriptling.net.gossip cluster.
+- [Node Groups & Leader Election](https://scriptling.dev/okf/scriptling-libraries/networking/gossip/coordination.md): Metadata-criteria node groups and leader election by majority vote on a scriptling.net.gossip cluster.
 - [scriptling.net.gossip](https://scriptling.dev/okf/scriptling-libraries/networking/gossip.md): Gossip protocol cluster membership and messaging with failure detection and routing.
 - [scriptling.mercure](https://scriptling.dev/okf/scriptling-libraries/networking/mercure.md): Mercure hub client - publish updates to topics and subscribe to them over Server-Sent Events.
 - [scriptling.net.multicast](https://scriptling.dev/okf/scriptling-libraries/networking/multicast.md): UDP multicast group messaging for one-to-many communication on local networks.

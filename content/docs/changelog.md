@@ -8,6 +8,27 @@ nav-skip: true
 
 ## December 2026
 
+{{< version "v0.47.0" >}}
+
+**If your scripts elect a leader with [`create_leader_election()`](/reference/libraries/networking/gossip/coordination/), stop them on every node before you start any on this version.** Old and new versions can't hold an election together.
+
+{{< changelog-item "breaking" >}}
+- Elect a gossip leader by majority vote. A cluster split in two can no longer have two leaders when `min_cluster_size` is above half of the most nodes it will have: `2` for up to three nodes, `3` for four or five. Every node that may lead has to run the election with the same settings, as one that doesn't is a missing vote
+- Return from the election's `start()` before there is a leader, even with a single node. `is_leader()` straight after it is now `False`: wait for `has_leader()` or the `became_leader` event
+- Drop PostgreSQL 14 from the SQL plugin's supported versions; use 15 or later. With `sslmode=verify-ca` and no root certificate, the server's certificate must now match its host name
+{{< /changelog-item >}}
+
+{{< changelog-item "security" >}}
+- Refuse a malformed gossip message with an error, where it could cause a panic ([GHSA-4c9r-hc5q-wwfq](https://github.com/shamaton/msgpack/security/advisories/GHSA-4c9r-hc5q-wwfq))
+- Update the PostgreSQL driver to 5.14.1, which has several security fixes ([release notes](https://github.com/jackc/pgx/blob/master/CHANGELOG.md))
+{{< /changelog-item >}}
+
+{{< changelog-item "fixed" >}}
+- Correct the [leader election docs](/reference/libraries/networking/gossip/coordination/) and example, which still used `quorum_percentage`. `min_cluster_size` replaced it in July
+{{< /changelog-item >}}
+
+---
+
 {{< version "v0.46.2" >}}
 
 {{< changelog-item "changed" >}}
